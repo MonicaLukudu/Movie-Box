@@ -8,9 +8,9 @@ import { LuClapperboard } from "react-icons/lu";
 
 export default function NavBar(){
     return(
-        <nav>
+        <nav className='Nav-Bar'>
             <div className='Logo'>
-                <img src="" alt="logo here" />
+                <img src="src/assets/Netflix-Icon-App.png" alt="logo here" />
             </div>
 
             <ul>

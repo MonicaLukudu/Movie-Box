@@ -1,1 +1,85 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+/* Nav bar styles */
+.Nav-Bar{
+    @apply fixed left-0 top-0 h-screen w-32 bg-black border-r border-gray-800 flex flex-col items-center py-8;
+}
+
+.Nav-Bar .Logo{
+    @apply mb-12 flex items-center justify-center;
+}
+
+.Nav-Bar ul {
+    @apply flex flex-col gap-10 w-full px-4 list-none;
+}
+
+.Nav-Bar li a {
+    @apply flex items-center justify-center p-5 transition-all duration-300 rounded-2xl text-gray-500;
+}
+
+.Nav-Bar li a:not(.active-link):hover{
+    @apply text-white bg-gray-500/10
+}
+
+.active-link{
+    @apply text-red-600 bg-gray-600/10;
+    transform: scale(1.15);
+}
+.main-container{
+    @apply ml-32 p-10 min-h-screen bg-[#050505] text-white;
+}
+
+/* Hero Section */
+.Hero{
+    background-image: var(--hero-img);
+    @apply relative w-full h-[80vh] bg-cover bg-top rounded-4xl overflow-hidden mb-10;
+    animation: kenBurn 20s infinite alternate ease-in-out;
+}
+
+.Hero .overlay{
+    @apply absolute inset-0 flex flex-col justify-end p-10 md:p-20;
+    background: linear-gradient(77deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, transparent 85%),
+              linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 40%);
+}
+
+.Hero .content{
+    @apply max-w-3xl space-y-6;
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.Hero .title{
+    @apply text-5xl md:text-8xl font-black text-white leading-tight tracking-tighter;
+}
+
+.Hero .description{
+    @apply text-lg md:text-xl text-gray-200 line-clamp-3 max-w-xl font-medium; 
+    animation: fadeIn 0.8s ease-out 0.2s forwards;
+}
+
+.Hero .buttons{
+    @apply flex gap-5 pt-4;
+}
+
+.Hero .play-btn{
+    @apply flex items-center gap-3 bg-white text-black px-10 py-4 rounded-2xl
+            font-bold text-xl transition-all hover:bg-red-600 hover:text-white active:scale-95;
+}
+
+.Hero .info-btn{
+    @apply flex items-center gap-3 bg-white/20 text-white px-10 py-4 rounded-2xl
+            font-bold text-xl backdrop-blur-xl transition-all hover:bg-white/30;
+}
+
+.Hero .loading-hero{
+    @apply w-full h-[80vh] bg-gray-900 animate-pulse rounded-4xl flex items-center justify-center text-gray-500;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes kenBurns{
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
